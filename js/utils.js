@@ -397,6 +397,18 @@ const Utils = {
       const wn = wnRaw ? `(${wnRaw.padStart(4, '0')})` : '';
       return `${idPart}_${namePart}${roundSuffix}${locPart}_이체증-한전불입금${wn}_${dateStr}.${ext}`;
     }
+    if (docType === 'taxInvoice') {
+      // [ID]_[현장명]_[N차][-M거점]_세금계산서(대기번호)_YYYY-MM-DD
+      // 발행일(extra.issueDate) 우선, 없으면 오늘 날짜
+      const d0 = extra.issueDate ? new Date(extra.issueDate) : new Date();
+      const y = d0.getFullYear();
+      const mo = String(d0.getMonth() + 1).padStart(2, '0');
+      const d = String(d0.getDate()).padStart(2, '0');
+      const dateStr = `${y}-${mo}-${d}`;
+      const wnRaw = extra.waitingNumber ? String(extra.waitingNumber).replace(/[^0-9]/g, '') : '';
+      const wn = wnRaw ? `(${wnRaw.padStart(4, '0')})` : '';
+      return `${idPart}_${namePart}${roundSuffix}${locPart}_세금계산서${wn}_${dateStr}.${ext}`;
+    }
     if (docType === 'notes') {
       return `${idPart}_${namePart}${roundSuffix}${locPart}_비고.${ext}`;
     }
